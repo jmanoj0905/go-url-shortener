@@ -7,3 +7,25 @@
 
 # macOS
 .DS_Store
+
+# my own notes and the spec I worked from - not part of the project
+/docs/
+
+# ai tooling, stays on my machine
+CLAUDE.md
+AGENTS.md
+GEMINI.md
+.claude/
+.cursor/
+.cursorrules
+.aider*
+.continue/
+.windsurf/
+.windsurfrules
+.clinerules
+.roo/
+.codeium/
+.goose/
+.specstory/
+.superpowers/
+.mcp.json
