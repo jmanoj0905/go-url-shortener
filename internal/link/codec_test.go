@@ -96,7 +96,7 @@ func TestDecodeRejectsJunk(t *testing.T) {
 // checks they do not come out looking like 0000001, 0000002.
 func TestCodesDoNotLookSequential(t *testing.T) {
 	for id := uint64(1); id < 200000; id++ {
-		if encode(id)[0] == encode(id+1)[0] {
+		if encode(id)[0] == encode(id + 1)[0] {
 			t.Fatalf("ids %d and %d start with the same character", id, id+1)
 		}
 	}
