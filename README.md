@@ -156,12 +156,18 @@ liveness would cause restarts that fix nothing.
 
 The code is not a secret. It's an affine function of the id — `code = f(id)`
 where `f` is "multiply by a fixed constant mod 62^7, then encode in base62."
-Affine functions are linear once you know two points. Get two codes from
-your own account (you always can — shorten two URLs and you know both ids
-and both codes), and solving for the multiplier is a few lines of modular
-arithmetic. From there, every code this service has ever issued or ever
-will issue is computable directly — no requests needed, no guessing, no
-brute force.
+Affine functions are linear once you know two points, and you don't even
+need to know an id to get one. Ids come from a single shared allocator that
+only ever counts up, so two links shortened back to back will almost
+certainly land on consecutive ids `n` and `n+1` — not guaranteed, since
+another instance or another user shortening in between shifts the gap, but
+close enough to routine. Take the two codes you get back, read each one
+through the base62 alphabet into a plain integer (that's the decode step
+before the inverse multiply, call the results `v1` and `v2`), and subtract:
+`v2 - v1 ≡ (n+1)·m - n·m ≡ m (mod 62^7)`. That difference is the multiplier
+itself — no id ever had to be known. From there the modular inverse falls
+out and every code this service has ever issued or ever will issue is
+computable directly — no requests needed, no guessing, no brute force.
 
 This scheme was never meant to keep links private. Its only job is to stop
 codes from reading as `0000001`, `0000002`, `0000003` — sequential ids in
