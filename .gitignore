@@ -1,0 +1,9 @@
+# build output
+/shortener
+/bin/
+
+# local env
+.env
+
+# macOS
+.DS_Store
